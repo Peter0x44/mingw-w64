@@ -163,6 +163,7 @@ testcase_progs = \
   t_printf_g_width \
   t_readdir \
   t_safe_flush \
+  t_scanf_binary \
   t_setjmp \
   t_setjmpex \
   t_sigfpe \

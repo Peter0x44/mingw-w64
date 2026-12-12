@@ -911,6 +911,7 @@ __mingw_swformat (_IFPW *s, const wchar_t *format, va_list argp)
 	case 'o': case 'p':
 	case 'u':
 	case 'x': case 'X':
+	case 'b': case 'B':
 	  switch (fc)
 	    {
 	    case 'd':
@@ -937,6 +938,9 @@ __mingw_swformat (_IFPW *s, const wchar_t *format, va_list argp)
 	      break;
 	    case 'x': case 'X':
 	      base = 16;
+	      break;
+	    case 'b': case 'B':
+	      base = 2;
 	      break;
 	    }
 
@@ -973,6 +977,13 @@ __mingw_swformat (_IFPW *s, const wchar_t *format, va_list argp)
 			--width;
 		      c = in_ch (s, &read_in);
 		    }
+		}
+	      else if (width != 0 && towlower (c) == 'b' && (!base || base == 2))
+		{
+		  base = 2;
+		  if (width > 0)
+		    --width;
+		  c = in_ch (s, &read_in);
 		}
 	      else if (!base)
 		base = 8;

@@ -990,6 +990,13 @@ __mingw_sformat (_IFP *s, const char *format, va_list argp)
 		      c = in_ch (s, &read_in);
 		    }
 		}
+	      else if (width != 0 && tolower (c) == 'b' && (!base || base == 2))
+		{
+		  base = 2;
+		  if (width > 0)
+		    --width;
+		  c = in_ch (s, &read_in);
+		}
 	      else if (!base)
 		base = 8;
 	    }
